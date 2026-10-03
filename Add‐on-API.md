@@ -1,5 +1,3 @@
-# Add-on API
-
 For other server-side mods. All of it is optional: nothing inside this mod calls it.
 
 ## Addon API: loot filters
