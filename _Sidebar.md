@@ -3,5 +3,5 @@
 - [Features in detail](Features-in-detail)
 - [Configuration](Configuration)
 - [Commands](Commands)
-- [Add-on API](Add-on-API)
+- [Addon API](Addon-API)
 - [Development notes](Development-notes)
