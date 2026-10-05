@@ -36,7 +36,7 @@ An object only has state once somebody has looted it; before that the commands s
   is the same command; both accept entity selectors such as `@p`. It is **lazy**: nothing walks the world's containers, so entries are invalidated per player and overwritten the next time that player loots them.
   With `team_loot` on it clears the whole team's shared record.
 
-### [Item frames](Features-in-detail#item-frames)
+### Item frames
 
 - `/lootr frame mark <target>` and `/lootr frame unmark <target>`: make one item frame a loot
   frame, or stop it being one. See [Item frames](Features-in-detail#item-frames). `mark` refuses fixed,
