@@ -5,7 +5,9 @@ Operators (permission level 2). Running `/lootr` with no arguments prints a usag
 ### Targets
 
 `info`, `reset`, `refresh`, `decay`, `id`, `openers` and `open_as*` act on the container you are
-standing on, as upstream's commands do. That is the block entity at the command's position, else the
+standing on. For `id`, `refresh`, `decay` and `open_as*` that is how upstream's commands work too.
+(Upstream's `openers` instead takes coordinates; see [Differences from upstream's command list](#differences-from-upstreams-command-list).)
+The target is the block entity at the command's position, else the
 one directly below it (standing on top of a chest), else a chest minecart within a block.
 
 **Deprecated:** the explicit `block <pos>` and `entity <target>` forms (shown as optional below) still
@@ -25,14 +27,16 @@ An object only has state once somebody has looted it; before that the commands s
   players have it open right now. The list is kept across refresh, reset and `clear`.
   Names come from the server's player cache; a name that can't be found is shown as a UUID.
 - `/lootr refresh [block <pos> | entity <target>]` and `/lootr decay [block <pos> | entity <target>]`:
-  force the refresh or decay timer due and run the normal path. Deprecated upstream, working here.
-  Both refuse if the feature is not enabled for that object, and wait if someone has it open.
+  force the refresh or decay due **now** and run the normal path. This differs from upstream, where
+  the same commands only start the container's timer with the full configured delay (and are marked
+  deprecated in upstream's wiki). Both refuse if the feature is not enabled for that object, and wait
+  if someone has it open; the container then refreshes or decays as soon as the last viewer closes it.
 - `/lootr clear <players>` and `/lootr cclear <players>`: forget everything those players have
   looted, so they can loot every container, pot, suspicious block and item frame again. `cclear`
   is the same command; both accept entity selectors such as `@p`. It is **lazy**: nothing walks the world's containers, so entries are invalidated per player and overwritten the next time that player loots them.
   With `team_loot` on it clears the whole team's shared record.
 
-### Item frames
+### [Item frames](Features-in-detail#item-frames)
 
 - `/lootr frame mark <target>` and `/lootr frame unmark <target>`: make one item frame a loot
   frame, or stop it being one. See [Item frames](Features-in-detail#item-frames). `mark` refuses fixed,
@@ -86,10 +90,14 @@ project registers no blocks, so there is nothing server-only to port.
 
 ### Differences from upstream's command list
 
-- Upstream's `id`, `refresh`, `decay`, `openers` and `open_as*` act only on the container you are
-  standing on. Here that is the default; the `block` / `entity` targets are kept as deprecated extras.
+- Upstream's `id`, `refresh`, `decay` and `open_as*` act only on the container you are standing on.
+  Here that is the default; the `block` / `entity` targets are kept as deprecated extras.
+- Upstream's `openers` takes coordinates (`/lootr openers <x y z>`). Here `openers` acts on the
+  container you are standing on, like the others, and `openers block <pos>` is the closest equivalent
+  of upstream's form. `/lootr openers <x y z>` without the `block` keyword is not accepted.
 - `info`, `reset` and `frame mark|unmark` do not exist upstream.
-- `refresh` and `decay` are deprecated upstream; here they are working commands.
+- `refresh` and `decay` are marked deprecated in upstream's wiki. Here they are working commands that
+  act immediately, whereas upstream's start the timer with the full configured delay.
 - Upstream's `/lootr cull` is not implemented: state is saved with each block entity or entity, so
   there are no separate data files to cull.
 
