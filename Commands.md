@@ -6,13 +6,13 @@ Operators (permission level 2). Running `/lootr` with no arguments prints a usag
 
 `info`, `reset`, `refresh`, `decay`, `id`, `openers` and `open_as*` act on the container you are
 standing on. For `id`, `refresh`, `decay` and `open_as*` that is how upstream's commands work too.
-(Upstream's `openers` instead takes coordinates; see [Differences from upstream's command list](#differences-from-upstreams-command-list).)
+(Upstream's `openers` takes coordinates, which `openers <pos>` also accepts here.)
 The target is the block entity at the command's position, else the
 one directly below it (standing on top of a chest), else a chest minecart within a block.
 
-**Deprecated:** the explicit `block <pos>` and `entity <target>` forms (shown as optional below) still
-work but print a deprecation warning and may be removed. They are only needed from a command block or the
-console, where there is no one standing anywhere.
+The explicit `block <pos>` and `entity <target>` forms (shown as optional below) target a specific
+container instead. Use them from a command block or the console, where there is no one standing
+anywhere, or to act on a container you are not next to.
 
 An object only has state once somebody has looted it; before that the commands say so.
 
@@ -23,7 +23,7 @@ An object only has state once somebody has looted it; before that the commands s
 - `/lootr reset [block <pos> | entity <target>]`: forget everyone's loot so the next open by anyone
   rolls fresh loot.
 - `/lootr id [block <pos> | entity <target>]`: the stable Lootr id of the object's state.
-- `/lootr openers [block <pos> | entity <target>]`: everyone who has opened it, plus how many
+- `/lootr openers [<pos> | block <pos> | entity <target>]`: everyone who has opened it, plus how many
   players have it open right now. The list is kept across refresh, reset and `clear`.
   Names come from the server's player cache; a name that can't be found is shown as a UUID.
 - `/lootr refresh [block <pos> | entity <target>]` and `/lootr decay [block <pos> | entity <target>]`:
@@ -36,7 +36,7 @@ An object only has state once somebody has looted it; before that the commands s
   is the same command; both accept entity selectors such as `@p`. It is **lazy**: nothing walks the world's containers, so entries are invalidated per player and overwritten the next time that player loots them.
   With `team_loot` on it clears the whole team's shared record.
 
-### Item frames
+### [Item frames](https://claude.ai/chat/Features-in-detail#item-frames)
 
 - `/lootr frame mark <target>` and `/lootr frame unmark <target>`: make one item frame a loot
   frame, or stop it being one. See [Item frames](Features-in-detail#item-frames). `mark` refuses fixed,
@@ -91,14 +91,14 @@ project registers no blocks, so there is nothing server-only to port.
 ### Differences from upstream's command list
 
 - Upstream's `id`, `refresh`, `decay` and `open_as*` act only on the container you are standing on.
-  Here that is the default; the `block` / `entity` targets are kept as deprecated extras.
-- Upstream's `openers` takes coordinates (`/lootr openers <x y z>`). Here `openers` acts on the
-  container you are standing on, like the others, and `openers block <pos>` is the closest equivalent
-  of upstream's form. `/lootr openers <x y z>` without the `block` keyword is not accepted.
+  Here that is the default, and the `block` / `entity` targets are extras for the console, command
+  blocks and remote use.
+- Upstream's `openers` takes coordinates (`/lootr openers <x y z>`). That form works here too; with no
+  arguments, `openers` acts on the container you are standing on.
 - `info`, `reset` and `frame mark|unmark` do not exist upstream.
 - `refresh` and `decay` are marked deprecated in upstream's wiki. Here they are working commands that
   act immediately, whereas upstream's start the timer with the full configured delay.
 - Upstream's `/lootr cull` is not implemented: state is saved with each block entity or entity, so
   there are no separate data files to cull.
 
-The spawn, `force_*` and `open_as*` commands are not build-verified. (see [Verification status](Development-notes#verification-status)).
+The spawn, `force_*` and `open_as*` commands are not build-verified. (see [[Verification status](https://claude.ai/chat/Development-notes#verification-status)](Development-notes#verification-status)).
